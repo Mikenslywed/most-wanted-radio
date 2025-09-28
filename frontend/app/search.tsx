@@ -76,6 +76,14 @@ export default function SearchScreen() {
           headerStyle: { backgroundColor: '#1a1a1a' },
           headerTintColor: '#fff',
           headerTitleStyle: { fontWeight: 'bold' },
+          headerLeft: () => (
+            <TouchableOpacity 
+              onPress={() => router.back()} 
+              style={{ marginLeft: 10, padding: 8 }}
+            >
+              <Ionicons name="arrow-back" size={24} color="#fff" />
+            </TouchableOpacity>
+          ),
         }} 
       />
       <View style={styles.searchContainer}>
