@@ -10,6 +10,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
+import { router } from 'expo-router';
 
 const { width } = Dimensions.get('window');
 
@@ -24,43 +25,19 @@ const regions = [
 ];
 
 export default function HomeScreen() {
-  const handleRegionPress = async (regionName: string) => {
-    try {
-      const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
-      const response = await fetch(`${EXPO_PUBLIC_BACKEND_URL}/api/regions/${encodeURIComponent(regionName)}/countries`);
-      const data = await response.json();
-      console.log(`Países en ${regionName}:`, data.countries);
-      alert(`${regionName} tiene ${data.countries.length} países disponibles!`);
-    } catch (error) {
-      console.error('Error fetching countries:', error);
-      alert('Error conectando con el servidor');
-    }
+  const handleRegionPress = (regionName: string) => {
+    router.push({
+      pathname: '/region',
+      params: { regionName }
+    });
   };
 
-  const testSearch = async () => {
-    try {
-      const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
-      const response = await fetch(`${EXPO_PUBLIC_BACKEND_URL}/api/search/stations?q=Radio`);
-      const data = await response.json();
-      console.log('Búsqueda de estaciones:', data.stations);
-      alert(`Se encontraron ${data.stations.length} estaciones con "Radio"!`);
-    } catch (error) {
-      console.error('Error searching stations:', error);
-      alert('Error en la búsqueda');
-    }
+  const navigateToSearch = () => {
+    router.push('/search');
   };
 
-  const testStations = async () => {
-    try {
-      const EXPO_PUBLIC_BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL;
-      const response = await fetch(`${EXPO_PUBLIC_BACKEND_URL}/api/stations/Estados Unidos`);
-      const data = await response.json();
-      console.log('Estaciones de Estados Unidos:', data.stations);
-      alert(`Estados Unidos tiene ${data.stations.length} estaciones disponibles!`);
-    } catch (error) {
-      console.error('Error fetching stations:', error);
-      alert('Error obteniendo estaciones');
-    }
+  const navigateToFavorites = () => {
+    router.push('/favorites');
   };
 
   return (
@@ -73,14 +50,14 @@ export default function HomeScreen() {
           <Text style={styles.subtitle}>Escucha radio de todo el mundo</Text>
           
           <View style={styles.actionButtons}>
-            <TouchableOpacity style={styles.actionButton} onPress={testSearch}>
+            <TouchableOpacity style={styles.actionButton} onPress={navigateToSearch}>
               <Ionicons name="search" size={20} color="#fff" />
-              <Text style={styles.actionButtonText}>Test Búsqueda</Text>
+              <Text style={styles.actionButtonText}>Buscar</Text>
             </TouchableOpacity>
             
-            <TouchableOpacity style={styles.actionButton} onPress={testStations}>
+            <TouchableOpacity style={styles.actionButton} onPress={navigateToFavorites}>
               <Ionicons name="heart" size={20} color="#ff6b6b" />
-              <Text style={styles.actionButtonText}>Test Estaciones</Text>
+              <Text style={styles.actionButtonText}>Favoritos</Text>
             </TouchableOpacity>
           </View>
         </View>
@@ -111,8 +88,8 @@ export default function HomeScreen() {
           <Text style={styles.instructionsText}>
             1. Toca una región para ver países{'\n'}
             2. Selecciona un país para ver estaciones{'\n'}
-            3. Usa "Test Búsqueda" para probar la funcionalidad{'\n'}
-            4. Toca "Test Estaciones" para ver datos de Estados Unidos
+            3. Usa el botón "Buscar" para encontrar estaciones{'\n'}
+            4. Agrega estaciones a "Favoritos"
           </Text>
         </View>
       </ScrollView>
